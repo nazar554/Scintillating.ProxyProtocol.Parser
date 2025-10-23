@@ -1,5 +1,4 @@
-﻿using FluentAssertions;
-using Scintillating.ProxyProtocol.Parser.Tests.Infrastructure;
+﻿using AwesomeAssertions;
 using Scintillating.ProxyProtocol.Parser.Util;
 using System.Buffers;
 using System.Buffers.Binary;
@@ -213,7 +212,10 @@ public class Crc32Tests
         }
     }
 
-    [IntrinsicsFact(typeof(System.Runtime.Intrinsics.X86.Sse42))]
+    public static bool HasSse42 => System.Runtime.Intrinsics.X86.Sse42.IsSupported;
+    public static bool HasArmCrc32 => System.Runtime.Intrinsics.Arm.Crc32.IsSupported;
+
+    [Fact(Skip = "SSE4.2 intrinsics are not supported", SkipUnless = nameof(HasSse42))]
 
     public void ShouldWorkX86OddAddress()
     {
@@ -233,7 +235,7 @@ public class Crc32Tests
         }
     }
 
-    [IntrinsicsFact(typeof(System.Runtime.Intrinsics.Arm.Crc32))]
+    [Fact(Skip = "ARMv8 CRC32 intrinsics are not supported", SkipUnless = nameof(HasArmCrc32))]
 
     public void ShouldWorkArmV8OddAddress()
     {
