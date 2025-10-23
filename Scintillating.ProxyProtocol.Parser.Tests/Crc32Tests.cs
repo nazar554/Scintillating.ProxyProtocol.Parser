@@ -235,7 +235,7 @@ public class Crc32Tests
         }
     }
 
-    [Fact(Skip = "ARM CRC32 intrinsics are not supported", SkipUnless = nameof(HasArmCrc32))]
+    [Fact(Skip = "ARMv8 CRC32 intrinsics are not supported", SkipUnless = nameof(HasArmCrc32))]
 
     public void ShouldWorkArmV8OddAddress()
     {
